@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+    <style>
+        body{
+            background: linear-gradient(100deg, #333 10%, #990a0a 70%);
+            min-height: 100vh;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .caixa{
+            background: rgb(218, 213, 213);
+            padding: 40px;
+            border: black;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px;
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+        
+        h1{
+            background: #c5bebe;
+            margin-bottom: 30px;
+            padding: 15px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 5px;
+            margin-left: auto;
+            margin-right: auto;
+            width: auto;
+        }
+        
+        input{
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 5px;
+            width: 100%;
+            max-width: 300px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        button{
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 5px;
+            margin: 10px 5px;
+            border: none;
+            font-size: 16px;
+            min-width: 120px;
+        }
+        
+        .converter:hover{
+            background-color:#45a049;
+            transform: translateY(-2px);
+        }
+        
+        .reset:hover{
+            background-color: #e68900;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsividade para celular */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .caixa{
+                padding: 25px;
+                margin: 0;
+            } 
+            
+            h1{
+                font-size: 20px;
+                margin-bottom: 25px;
+                padding: 12px;
+            }
+            
+            input{
+                padding: 12px;
+                font-size: 16px;
+                margin: 8px 0;
+            }
+            
+            button{
+                padding: 12px 20px;
+                font-size: 16px;
+                margin: 8px 3px;
+                min-width: 100px;
+            }
+        }
+        
+        /* Responsividade para celulares pequenos */
+        @media (max-width: 480px) {
+            .caixa{
+                padding: 20px;
+            }
+            
+            h1{
+                font-size: 18px;
+                padding: 10px;
+            }
+            
+            input{
+                padding: 10px;
+                margin: 6px 0;
+            }
+            
+            button{
+                padding: 10px 15px;
+                font-size: 14px;
+                margin: 6px 2px;
+                min-width: 90px;
+            }
+        }
+        
+        /* Para telas muito pequenas - botões em coluna */
+        @media (max-width: 320px) {
+            button{
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+        <div id="container">
+            <h1>Conversor de Temperatura</h1>
+            
+            <input type="text" id="fahrenheit" placeholder="Fahrenheit" name="f" value="">
+            
+            <input type="text" id="celsius" placeholder="Celsius" name="c" value="">
+            
+            <button class="converter" id="Converter">Convert!</button>
+            <button class="reset" id="Reset">Reset!</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('Converter').onclick = tempConverter;
+        document.getElementById('Reset').onclick = resetForm;
+
+        function tempConverter(){
+            var fahrenheit = document.getElementById("fahrenheit").value;
+            var celsius = document.getElementById("celsius").value;
+
+            if(isNaN(fahrenheit) || isNaN(celsius)){
+                alert(` Digite um valor válido!`);
+                return 
+            }
+            else if(fahrenheit === ''){
+              fahrenheit = (parseFloat(celsius)* 1.8) +32
+            }else if(celsius === ''){
+              celsius = (parseFloat(fahrenheit) - 32) / 1.8;
+            }
+            document.getElementById("fahrenheit").value = parseFloat(fahrenheit).toFixed(1);
+            document.getElementById("celsius").value = parseFloat(celsius).toFixed(1);
+
+        }
+
+        function resetForm(){
+            document.getElementById("fahrenheit").value = "";
+            document.getElementById("celsius").value = "";
+        }
+    </script>
+</body>
+</html>
